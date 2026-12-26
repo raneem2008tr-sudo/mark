@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--green:#8bc99b;--navy:#173c91;--ink:#202020;--paper:#fffdf0}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4ef;color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:#fff;padding:16px 14px;border-bottom:3px solid #a8d7ae;text-align:center}
+header h1{font-size:20px;color:#17458e;margin:0 0 7px}
+header p{margin:0;color:#9a3434;font-size:13px;font-weight:bold}
+.wrap{max-width:760px;margin:22px auto;padding:0 12px}
+.panel{background:var(--paper);border:1px solid var(--green);border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 2px 8px #0000000a}
+.demo{display:inline-block;background:#fff0c9;color:#704900;border:1px solid #e2bd68;border-radius:20px;padding:6px 11px;font-size:12px;font-weight:bold;margin-bottom:12px}
+h2{text-align:center;color:var(--navy);font-size:22px;margin:4px 0 18px}
+label{display:block;font-weight:bold;margin:10px 0 7px}
+input{width:100%;padding:13px;border:1px solid #b9c6b9;border-radius:8px;font-size:17px;background:white}
+button{border:0;border-radius:8px;padding:12px 18px;background:#17458e;color:white;font-size:16px;font-weight:bold;cursor:pointer;margin-top:13px;width:100%}
+button.secondary{background:#54745b}
+.note{font-size:12px;color:#666;line-height:1.7;margin-top:12px}
+.hidden{display:none}
+.info-table,.grades{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.info-table td,.grades td,.grades th{border:1px solid #b9b9b9;padding:10px 8px}
+.info-table td:first-child{width:32%;font-weight:bold;background:#f1f1e8}
+.grades th{background:#dedede;font-weight:bold}
+.grades td{text-align:center}
+.grades td.subject{text-align:right;font-weight:bold}
+.score{font-weight:bold;color:#17458e}
+.stamp{position:relative;overflow:hidden}
+.stamp:after{content:;position:absolute;inset:40% -10%;transform:rotate(-18deg);font-size:clamp(24px,6vw,52px);font-weight:bold;color:#b34b4b17;pointer-events:none;text-align:center;white-space:nowrap}
+.status{color:#386b43;font-size:13px;text-align:center;margin-top:8px}
+@media(max-width:520px){.panel{padding:13px}.grades{font-size:12px}.grades td,.grades th{padding:8px 4px}.info-table{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>كلية السلط للعلوم التربوية والإنسانية</h1>
+</header>
+<main class="wrap">
+  <section class="panel" id="login">
+      <h2>دخول الطالب</h2>
+    <label for="studentNo">الرقم الجامعي</label>
+    <input id="studentNo" inputmode="numeric" autocomplete="off" placeholder="أدخل الرقم الجامعي ">
+    <button id="enterBtn">عرض المعلومات</button>
+  </section>
+
+  <section class="panel hidden stamp" id="studentInfo">
+    <h2>معلومات الطالب</h2>
+    <table class="info-table">
+      <tr><td>الرقم الجامعي</td><td id="shownNo">—</td></tr>
+      <tr><td>اسم الطالب</td><td>ألاء خليل معتوق النواصرة</td></tr>
+      <tr><td>الاسم بالإنجليزية</td><td dir="ltr">ALA'A KHALEEL METEQ ALNAWASRAH</td></tr>
+      <tr><td>الدرجة</td><td>بكالوريوس</td></tr>
+      <tr><td>الكلية</td><td>كلية السلط للعلوم التربوية والإنسانية</td></tr>
+      <tr><td>التخصص</td><td>اللغة الإنجليزية وآدابها</td></tr>
+      <tr><td>اسم الخطة</td><td>اللغة الإنجليزية وآدابها — بكالوريوس</td></tr>
+      <tr><td>ساعات الخطة</td><td>132</td></tr>
+      <tr><td>الجنسية</td><td>انثى</td></tr>
+    </table>
+    <button id="showGrades">إظهار العلامات</button>
+  </section>
+
+  <section class="panel hidden stamp" id="gradesPanel">
+    <h2>علامات الطالب الفصلية</h2>
+    <table class="grades">
+      <thead><tr>
+        <th>رقم المادة</th><th>اسم المادة</th><th>العملي أو المحادثة</th><th>الامتحان النصفي</th><th>المشاركة</th><th>التقارير</th><th></th>
+      </tr></thead>
+      <tbody>
+        <tr><td>35002100</td><td class="subject">التربية الوطنية</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="score">25</td></tr>
+        <tr><td>60400111</td><td class="subject">الصحة الجيدة</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="score">28</td></tr>
+        <tr><td>61900121</td><td class="subject">الثقافة الإسلامية</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="score">28</td></tr>
+        <tr><td>60000122</td><td class="subject">اللغة الإنجليزية التطبيقية</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="score">28</td></tr>
+      </tbody>
+    </table>
+    <button class="secondary" id="backBtn">العودة للمعلومات</button>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+$('enterBtn').addEventListener('click', () => {
+  const value = $('studentNo').value.trim();
+  if (!value) { alert('أدخل رقماً جامعياً للمتابعة.'); $('studentNo').focus(); return; }
+  $('shownNo').textContent = value;
+  $('login').classList.add('hidden');
+  $('studentInfo').classList.remove('hidden');
+  $('gradesPanel').classList.add('hidden');
+});
+$('showGrades').addEventListener('click', () => $('gradesPanel').classList.remove('hidden'));
+$('backBtn').addEventListener('click', () => $('gradesPanel').classList.add('hidden'));
+</script>
+</body>
+</html>
